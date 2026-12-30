@@ -94,7 +94,7 @@
     scene.background = new THREE.Color(0x1b202b);
 
     const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 50);
-    camera.position.set(0.35, 1.15, 2.35);
+    camera.position.set(0.28, 1.05, 2.85);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -107,7 +107,7 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.target.set(0, 0.85, 0);
+    controls.target.set(0, 0.78, 0);
     controls.minDistance = 0.65;
     controls.maxDistance = 4.5;
     controls.maxPolarAngle = Math.PI * 0.92;
@@ -172,10 +172,11 @@
         scene.add(root);
 
         root.traverse((obj) => {
-          if (!obj.isMesh) return;
           const n = obj.name || '';
-          if (n.includes('Hana_BaseLayer')) baseLayerMeshes.push(obj);
-          if (n.startsWith('Uniform_')) uniformMeshes.push(obj);
+          const pn = (obj.parent && obj.parent.name) ? obj.parent.name : '';
+          if (n.includes('Hana_BaseLayer') || pn.includes('Hana_BaseLayer')) baseLayerMeshes.push(obj);
+          if (n.startsWith('Uniform_') || pn.startsWith('Uniform_')) uniformMeshes.push(obj);
+          if (!obj.isMesh) return;
 
           // Fix alpha-card materials (haircards, brows, lashes) for crisp real-time WebGL rendering
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
